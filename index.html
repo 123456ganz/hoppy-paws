@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- YouTube Playables SDK: must be the first script in <head> (never override the ytgame global) -->
+  <script src="https://www.youtube.com/game_api/v1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4fb8ff">
+  <title>HOPPY PAWS - Coin Adventure</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
+</head>
+<body>
+  <canvas id="game" tabindex="-1"></canvas>
+  <div id="ui">
+    <div id="scrLoading" class="screen on">
+      <div class="logo"><span class="l1">HOPPY</span><span class="l2">PAWS</span></div>
+      <div class="loadbar"><i></i></div>
+    </div>
+
+    <div id="scrMenu" class="screen">
+      <div class="logo"><span class="l1">HOPPY</span><span class="l2">PAWS</span><span class="sub" data-t="subtitle"></span></div>
+      <div class="menuBtns">
+        <button id="bPlay" class="btn big primary"><span data-t="play"></span></button>
+        <div class="row">
+          <button id="bStages" class="btn mid sky"><span data-t="stages"></span></button>
+          <button id="bAnimals" class="btn mid pink"><span data-t="animals"></span></button>
+        </div>
+      </div>
+      <div class="menuInfo"><div class="pill"><i class="ic coin"></i><b class="vCoins">0</b></div><div class="pill"><span data-t="best"></span>&nbsp;<b id="vBest">0</b></div></div>
+      <div class="howto" id="howto"></div>
+    </div>
+
+    <div id="scrStages" class="screen">
+      <div class="title" data-t="stages"></div>
+      <div id="stageList"></div>
+      <button class="btn mid bBack"><span data-t="back"></span></button>
+    </div>
+
+    <div id="scrAnimals" class="screen">
+      <div class="topbar"><button class="btn small bBack"><span data-t="back"></span></button><div class="pill"><i class="ic coin"></i><b class="vCoins">0</b></div></div>
+      <button id="aPrev" class="arrow left" aria-label="previous"></button>
+      <button id="aNext" class="arrow right" aria-label="next"></button>
+      <div class="animalCard">
+        <div id="aName" class="aname"></div>
+        <div id="aSpecies" class="aspecies"></div>
+        <div id="aPerk" class="aperk"></div>
+        <button id="aAction" class="btn mid primary"><span></span></button>
+        <button id="aAd" class="btn small ad"><span></span></button>
+        <div id="aDots" class="dots"></div>
+      </div>
+    </div>
+
+    <div id="hud" class="screen">
+      <div class="hudL">
+        <div id="hearts"></div>
+        <div class="pill"><i class="ic coin"></i><b id="hCoins">0</b></div>
+        <div id="fever"><i></i></div>
+      </div>
+      <div id="hStars"></div>
+      <div class="hudR"><div class="pill" id="hTime">0:00</div><button id="bPause" class="btn icon" aria-label="pause"><i class="ic pause"></i></button></div>
+      <div id="feverTag" data-t="fever"></div>
+    </div>
+
+    <div id="touch">
+      <div id="stickZone"></div>
+      <div id="stickBase"><div id="stickKnob"></div></div>
+      <button id="btnDash" class="tbtn dash"><span data-t="dash"></span></button>
+      <button id="btnJump" class="tbtn jump"><span data-t="jump"></span></button>
+    </div>
+
+    <div id="scrPause" class="screen dim">
+      <div class="panel">
+        <div class="title" data-t="paused"></div>
+        <button id="pResume" class="btn mid primary"><span data-t="resume"></span></button>
+        <button id="pRestart" class="btn mid sky"><span data-t="retry"></span></button>
+        <button id="pMenu" class="btn mid pink"><span data-t="menu"></span></button>
+      </div>
+    </div>
+
+    <div id="scrClear" class="screen dim">
+      <div class="panel">
+        <div class="title rainbow" data-t="clear"></div>
+        <div id="cStars" class="bigStars"></div>
+        <div class="stats">
+          <div><span data-t="coins"></span><b id="cCoins">0</b></div>
+          <div><span data-t="time"></span><b id="cTime">0</b></div>
+          <div><span data-t="critters"></span><b id="cPops">0</b></div>
+          <div class="sc"><span data-t="score"></span><b id="cScore">0</b></div>
+        </div>
+        <div id="cBest" class="newbest" data-t="newBest"></div>
+        <button id="cAd" class="btn small ad"><span></span></button>
+        <button id="cNext" class="btn mid primary"><span data-t="next"></span></button>
+        <div class="row"><button id="cReplay" class="btn small sky"><span data-t="replay"></span></button><button id="cMenu" class="btn small pink"><span data-t="menu"></span></button></div>
+      </div>
+    </div>
+
+    <div id="scrFail" class="screen dim">
+      <div class="panel">
+        <div class="title" data-t="oops"></div>
+        <p data-t="oopsSub"></p>
+        <button id="fAd" class="btn mid ad"><span></span></button>
+        <button id="fRetry" class="btn mid sky"><span data-t="retry"></span></button>
+        <button id="fMenu" class="btn small pink"><span data-t="menu"></span></button>
+      </div>
+    </div>
+
+    <div id="banner"></div>
+    <div id="floaters"></div>
+    <div id="toast"></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
